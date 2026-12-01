@@ -413,6 +413,13 @@ img { display: block; max-width: 100%; }
     display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 1.25rem;
 }
+#ventures { scroll-margin-top: 64px; }
+.venture-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
 .work-card {
     padding: 1.75rem;
     background: var(--bg-secondary);
