@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI agent demo | Solvbit</title>
+    <meta name="description" content="Watch an AI agent reason through a business request, step by step. A Solvbit demo.">
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/legacy.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <nav class="navbar" id="navbar">
+        <a href="/" class="logo"><span class="logo-text">solvbit</span></a>
+        <div class="nav-links"><a href="/labs.html" class="nav-link">&larr; Back to Labs</a><a href="/" class="nav-link">Home</a></div>
+        <div class="nav-actions"><a href="/book.html" class="btn btn-primary">Book a free call</a></div>
+    </nav>
+    <main>
+        <section class="demo-wrap" id="demo">
+            <div class="container">
+                <div class="demo-intro reveal">
+                    <h1 class="demo-h">See AI reason.<br><span class="gradient-text">Right now.</span></h1>
+                    <p class="demo-sub">Pick a business challenge. Watch a real AI agent think through it — tools, decisions, and all.</p>
+                </div>
+
+                <div class="demo-chips reveal" style="--delay:80ms" id="demoChips">
+                    <button class="demo-chip active" data-s="support">Customer Support</button>
+                    <button class="demo-chip" data-s="sales">Sales Intelligence</button>
+                    <button class="demo-chip" data-s="cloud">Cloud Costs</button>
+                    <button class="demo-chip" data-s="fraud">Fraud Detection</button>
+                </div>
+
+                <div class="demo-terminal reveal" style="--delay:160ms">
+                    <span class="t-scan"></span>
+                    <!-- Chrome bar -->
+                    <div class="t-chrome">
+                        <div class="t-dots">
+                            <span class="t-dot rd"></span>
+                            <span class="t-dot yw"></span>
+                            <span class="t-dot gn"></span>
+                        </div>
+                        <span class="t-label">solvbit-agent · claude-sonnet-4-6 · autonomous</span>
+                        <div class="t-status" id="tStatus">
+                            <span class="t-status-dot"></span>
+                            <span id="tStatusLabel">Online</span>
+                        </div>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="t-body">
+                        <!-- Chat panel -->
+                        <div class="t-chat">
+                            <div class="t-msgs" id="tMsgs"></div>
+                            <div class="t-input-row">
+                                <input id="tInput" type="text" placeholder="Or describe your own challenge…" autocomplete="off" spellcheck="false">
+                                <button class="t-send" id="tSend" aria-label="Send">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="t-divider"></div>
+
+                        <!-- Agent visualizer panel -->
+                        <div class="t-activity">
+                            <!-- Agent core -->
+                            <div class="agent-core" id="agentCore">
+                                <div class="core-rings"><span></span><span></span><span></span></div>
+                                <div class="orbit" id="orbit"></div>
+                                <div class="core-orb"><span class="core-orb-core"></span></div>
+                                <div class="core-state" id="coreState">Standby</div>
+                            </div>
+
+                            <!-- Telemetry HUD -->
+                            <div class="telemetry">
+                                <div class="tel"><span class="tel-val" id="telLatency">—</span><span class="tel-key">latency</span></div>
+                                <div class="tel"><span class="tel-val" id="telTokens">—</span><span class="tel-key">tok/s</span></div>
+                                <div class="tel"><span class="tel-val" id="telTools">0</span><span class="tel-key">tools</span></div>
+                                <div class="tel"><span class="tel-val" id="telConf">—</span><span class="tel-key">conf</span></div>
+                            </div>
+
+                            <!-- Reasoning stream -->
+                            <div class="t-act-header">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                Reasoning Stream
+                            </div>
+                            <div class="t-act-log" id="tActLog">
+                                <div class="t-act-idle">Awaiting directive…</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="demo-note reveal" style="--delay:200ms">
+                    This demo runs scripted scenarios illustrating real agent patterns we build.
+                    <a href="/book.html">Want one for your business? Book a free call.</a>
+                </p>
+            </div>
+        </section>
+    </main>
+    <script src="/demo.js"></script>
+</body>
+</html>
